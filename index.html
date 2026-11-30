@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MotoPro Gestão" />
+  <title>MotoPro Gestão</title>
+
+  <!-- Ícone SVG Inline e Manifest PWA embutido -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%23f59e0b' fill-opacity='0.15'/%3E%3Cpath d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    input, select, textarea, button { font-family: inherit; }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: 0.7;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-24 select-none">
+
+  <!-- HEADER FIXO -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+            <path d="M15 6h3l2 5h-5l-3 6.5H8.5l2-5.5H7"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-white leading-tight truncate">MotoPro Gestão</h1>
+          <p class="text-[11px] text-slate-400 truncate" id="header-subtitle">Controle do Motoboy</p>
+        </div>
+      </div>
+
+      <select id="global-moto-select" class="bg-slate-800 border border-slate-700 text-xs text-amber-300 font-semibold rounded-lg px-2.5 py-1.5 max-w-[165px] truncate focus:outline-none focus:border-amber-500">
+      </select>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="app-content" class="max-w-lg mx-auto px-3 pt-3 space-y-4">
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800">
+    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
+      <button type="button" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-amber-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span class="text-[10px] font-semibold">Visão Geral</span>
+      </button>
+      <button type="button" data-tab="moto" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span class="text-[10px] font-semibold">Minha Moto</span>
+      </button>
+      <button type="button" data-tab="trabalho" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="text-[10px] font-semibold">Trabalho</span>
+      </button>
+      <button type="button" data-tab="historico" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="text-[10px] font-semibold">Histórico</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg"></div>
+
+  <script>
+    // Registro dinâmico do Manifest PWA + Service Worker offline para PWABuilder / APK
+    (function setupPWA() {
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/%3E%3C/svg%3E";
+      const manifest = {
+        name: "MotoPro Gestão - Controle do Motoboy",
+        short_name: "MotoPro",
+        description: "Controle completo de turnos, corridas por bairro, custo por KM, óleo, peças e documentação para motoboys.",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#090d16",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestEl = document.getElementById("pwa-manifest");
+      if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE_NAME = 'motopro-v1';
+          self.addEventListener('install', e => {
+            self.skipWaiting();
+            e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./']).catch(() => {})));
+          });
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // ================= ESTADO E PERSISTÊNCIA =================
+    const STORAGE_KEY = "motopro_gestao_v3";
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    }
+
+    function nextDayISO(dateStr) {
+      const d = new Date(dateStr + "T12:00:00");
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatBRL(v) {
+      const n = Number(v) || 0;
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function formatNum(v) {
+      return (Number(v) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !iso.includes("-")) return iso || "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function defaultMoto() {
+      return {
+        id: "moto_" + Date.now(),
+        nome: "Honda CG 160 Titan",
+        placa: "ABC-1D23",
+        odometro: 42500,
+        oleoIntervalo: 1000,
+        oleoUltimaTrocaKm: 41800,
+        oleoCusto: 45,
+        ipvaVencimento: "2026-03-31",
+        ipvaValor: 320,
+        ipvaPago: false,
+        licenciamentoVencimento: "2026-08-31",
+        licenciamentoValor: 165,
+        licenciamentoPago: false,
+        pecas: [
+          { id: "p1", nome: "Kit Relação", custo: 180, vidaKm: 15000, kmInstalacao: 38000 },
+          { id: "p2", nome: "Pneu Traseiro", custo: 260, vidaKm: 18000, kmInstalacao: 35000 },
+          { id: "p3", nome: "Pastilha de Freio", custo: 45, vidaKm: 8000, kmInstalacao: 40000 }
+        ],
+        historicoPecas: []
+      };
+    }
+
+    function sanitizeMoto(m) {
+      const base = defaultMoto();
+      return {
+        ...base,
+        ...m,
+        odometro: Number(m.odometro) || 0,
+        oleoIntervalo: Number(m.oleoIntervalo) || 1000,
+        oleoUltimaTrocaKm: Number(m.oleoUltimaTrocaKm) || 0,
+        oleoCusto: Number(m.oleoCusto) || 0,
+        ipvaValor: Number(m.ipvaValor) || 0,
+        licenciamentoValor: Number(m.licenciamentoValor) || 0,
+        pecas: Array.isArray(m.pecas) ? m.pecas : [],
+        historicoPecas: Array.isArray(m.historicoPecas) ? m.historicoPecas : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.motos) && parsed.motos.length > 0) {
+            return {
+              motos: parsed.motos.map(sanitizeMoto),
+              selectedMotoId: parsed.selectedMotoId || parsed.motos[0].id,
+              turnos: Array.isArray(parsed.turnos) ? parsed.turnos : [],
+              gastos: Array.isArray(parsed.gastos) ? parsed.gastos : []
+            };
+          }
+        }
+      } catch (e) {}
+      const m = defaultMoto();
+      return {
+        motos: [m],
+        selectedMotoId: m.id,
+        turnos: [],
+        gastos: []
+      };
+    }
+
+    let state = loadState();
+    let activeTab = "dashboard";
+    let dashScope = "selected"; // selected | all
+    let dashPeriod = "mes"; // hoje | semana | mes | tudo
+    let histFilter = "todos";
+    let expandedTurnoId = null;
+
+    // Rascunho do turno atual
+    const hoje = todayISO();
+    let draft = {
+      modalidade: "fixo", // fixo | app
+      dataInicio: hoje,
+      horaInicio: "18:00",
+      dataFim: nextDayISO(hoje),
+      horaFim: "06:00",
+      ignorarOdometroApp: false,
+      kmInicial: getSelectedMoto().odometro,
+      kmFinal: "",
+      appNome: "iFood / Uber",
+      appValor: "",
+      arrancada: "120",
+      bairros: [],
+      bonusPedidos: [],
+      gorjetas: [],
+      trocos: [],
+      descontos: []
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `fixed top-16 left-1/2 -translate-x-1/2 z-50 ${isError ? "bg-rose-600" : "bg-emerald-600"} text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg`;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function getSelectedMoto() {
+      return state.motos.find(m => m.id === state.selectedMotoId) || state.motos[0];
+    }
+
+    function updateHeader() {
+      const sel = document.getElementById("global-moto-select");
+      sel.innerHTML = state.motos.map(m =>
+        `<option value="${m.id}" ${m.id === state.selectedMotoId ? "selected" : ""}>${m.nome} (${m.odometro.toLocaleString("pt-BR")} km)</option>`
+      ).join("");
+      const m = getSelectedMoto();
+      document.getElementById("header-subtitle").textContent = `${m.placa || "Sem placa"} • ${m.odometro.toLocaleString("pt-BR")} km`;
+    }
+
+    // ================= CÁLCULOS DE CUSTO POR KM =================
+    function getMotoTechCostPerKm(moto) {
+      const oleoKm = moto.oleoIntervalo > 0 ? (moto.oleoCusto / moto.oleoIntervalo) : 0;
+      const pecasKm = (moto.pecas || []).reduce((acc, p) => {
+        return acc + (p.vidaKm > 0 ? (Number(p.custo) / Number(p.vidaKm)) : 0);
+      }, 0);
+      const docAnual = (Number(moto.ipvaValor) || 0) + (Number(moto.licenciamentoValor) || 0);
+      const docKm = docAnual / 24000; // estimativa base 2.000 km/mês (24.000 km/ano)
+      return { oleoKm, pecasKm, docKm, totalTecnicoKm: oleoKm + pecasKm + docKm };
+    }
+
+    function filterByPeriod(items, dateField) {
+      const now = new Date();
+      const todayStr = todayISO();
+      return items.filter(item => {
+        const dStr = item[dateField] || "";
+        if (dashPeriod === "tudo") return true;
+        if (dashPeriod === "hoje") return dStr === todayStr;
+        const d = new Date(dStr + "T12:00:00");
+        if (isNaN(d)) return true;
+        const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+        if (dashPeriod === "semana") return diffDays <= 7;
+        if (dashPeriod === "mes") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+        return true;
+      });
+    }
+
+    // ================= TEXTO DE FECHAMENTO =================
+    function buildClosingText(t) {
+      const lines = [];
+      lines.push(`📅 Turno: ${formatDateBR(t.dataInicio)} ${t.horaInicio} → ${formatDateBR(t.dataFim)} ${t.horaFim}`);
+      if (t.kmRodados > 0) {
+        lines.push(`🏍️ Odômetro: ${t.kmInicial} → ${t.kmFinal} (${t.kmRodados} km)`);
+      }
+      lines.push("");
+
+      if (t.bairros && t.bairros.length > 0) {
+        t.bairros.forEach(b => {
+          lines.push(`${b.nome} ${b.qtd}. ${formatNum(b.total)}`);
+        });
+        lines.push("");
+      }
+
+      if (t.bonusPedidos && t.bonusPedidos.length > 0) {
+        lines.push("Bonus Pedido");
+        lines.push("");
+        t.bonusPedidos.forEach(bp => {
+          lines.push(`${bp.comanda} - ${formatNum(bp.valorPedido)} - ${formatNum(bp.bonus)}`);
+        });
+        lines.push("");
+      }
+
+      if (t.gorjetas && t.gorjetas.length > 0) {
+        lines.push("Gorjeta");
+        t.gorjetas.forEach(g => {
+          lines.push(`Comanda # ${g.comanda} - ${formatNum(g.valor)}`);
+        });
+        lines.push("");
+      }
+
+      if (t.trocos && t.trocos.length > 0) {
+        lines.push("Troco");
+        t.trocos.forEach(tr => {
+          lines.push(`Comanda # ${tr.comanda} - ${formatNum(tr.valor)}`);
+        });
+        lines.push("");
+      }
+
+      if (t.descontos && t.descontos.length > 0) {
+        lines.push("Descontos");
+        t.descontos.forEach(dc => {
+          lines.push(`${dc.descricao || "Desconto"} - ${formatNum(dc.valor)}`);
+        });
+        lines.push("");
+      }
+
+      const totalTroco = (t.trocos || []).reduce((s, x) => s + Number(x.valor), 0);
+      const totalTaxas = (t.bairros || []).reduce((s, x) => s + Number(x.total), 0);
+      const totalBonus = (t.bonusPedidos || []).reduce((s, x) => s + Number(x.bonus), 0);
+      const totalGorjeta = (t.gorjetas || []).reduce((s, x) => s + Number(x.valor), 0);
+      const totalDescontos = (t.descontos || []).reduce((s, x) => s + Number(x.valor), 0);
+      const arrancada = Number(t.arrancada) || 0;
+      const totalGeral = totalTaxas + totalBonus + totalGorjeta + arrancada - totalDescontos;
+
+      lines.push("Resumo:");
+      lines.push("");
+      lines.push(`Troco: ${formatNum(totalTroco)}`);
+      lines.push(`Taxas ${formatNum(totalTaxas)}`);
+      lines.push(`Bônus valor pedido ${formatNum(totalBonus)}`);
+      if (totalGorjeta > 0) lines.push(`Gorjeta ${formatNum(totalGorjeta)}`);
+      lines.push(`Arrancada: ${formatNum(arrancada)}`);
+      if (totalDescontos > 0) lines.push(`Descontos: -${formatNum(totalDescontos)}`);
+      lines.push(`Total: ${formatNum(totalGeral)}`);
+
+      return lines.join("
+");
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Texto copiado para a área de transferência!")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Texto copiado!");
+    }
+
+    // ================= RENDERIZAÇÃO DAS ABAS =================
+    function render() {
+      updateHeader();
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isCurrent = btn.dataset.tab === activeTab;
+        btn.classList.toggle("text-amber-400", isCurrent);
+        btn.classList.toggle("text-slate-400", !isCurrent);
+      });
+
+      const container = document.getElementById("app-content");
+      if (activeTab === "dashboard") container.innerHTML = renderDashboard();
+      else if (activeTab === "moto") container.innerHTML = renderMoto();
+      else if (activeTab === "trabalho") container.innerHTML = renderTrabalho();
+      else if (activeTab === "historico") container.innerHTML = renderHistorico();
+    }
+
+    // ---------- ABA 1: VISÃO GERAL ----------
+    function renderDashboard() {
+      const moto = getSelectedMoto();
+      const turnosFiltrados = filterByPeriod(
+        state.turnos.filter(t => dashScope === "all" || t.motoId === moto.id),
+        "dataInicio"
+      );
+      const gastosFiltrados = filterByPeriod(
+        state.gastos.filter(g => dashScope === "all" || g.motoId === moto.id),
+        "data"
+      );
+
+      const ganhoFixo = turnosFiltrados.filter(t => t.modalidade === "fixo").reduce((s, t) => s + Number(t.valorTotal || 0), 0);
+      const ganhoApp = turnosFiltrados.filter(t => t.modalidade === "app").reduce((s, t) => s + Number(t.valorTotal || 0), 0);
+      const ganhoBruto = ganhoFixo + ganhoApp;
+
+      const kmRodados = turnosFiltrados.reduce((s, t) => s + Number(t.kmRodados || 0), 0);
+      const gastoCombustivel = gastosFiltrados.filter(g => g.categoria === "combustivel").reduce((s, g) => s + Number(g.valor || 0), 0);
+      const outrosGastos = gastosFiltrados.filter(g => g.categoria !== "combustivel").reduce((s, g) => s + Number(g.valor || 0), 0);
+
+      const tech = getMotoTechCostPerKm(moto);
+      const combustivelPorKm = kmRodados > 0 ? (gastoCombustivel / kmRodados) : 0;
+      const desgasteEstimadoPeriodo = kmRodados * tech.totalTecnicoKm;
+      const custoTotalPeriodo = gastoCombustivel + outrosGastos + desgasteEstimadoPeriodo;
+      const lucroLiquido = ganhoBruto - custoTotalPeriodo;
+
+      const ganhoPorKm = kmRodados > 0 ? (ganhoBruto / kmRodados) : 0;
+      const custoPorKmReal = combustivelPorKm + tech.totalTecnicoKm;
+      const lucroPorKm = ganhoPorKm - custoPorKmReal;
+
+      // Alertas de óleo e docs
+      const kmDesdeOleo = moto.odometro - moto.oleoUltimaTrocaKm;
+      const faltaOleo = moto.oleoIntervalo - kmDesdeOleo;
+
+      return `
+        <!-- Filtros -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+            <button type="button" data-action="set-scope" data-val="selected" class="px-2.5 py-1 rounded-lg font-medium ${dashScope === "selected" ? "bg-amber-500 text-slate-950 font-bold" : "text-slate-400"}">Esta Moto</button>
+            <button type="button" data-action="set-scope" data-val="all" class="px-2.5 py-1 rounded-lg font-medium ${dashScope === "all" ? "bg-amber-500 text-slate-950 font-bold" : "text-slate-400"}">Todas</button>
+          </div>
+          <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px]">
+            ${["hoje", "semana", "mes", "tudo"].map(p => `
+              <button type="button" data-action="set-period" data-val="${p}" class="px-2 py-1 rounded-lg capitalize ${dashPeriod === p ? "bg-slate-700 text-white font-bold" : "text-slate-400"}">${p}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        ${faltaOleo <= 200 ? `
+          <div class="bg-amber-500/15 border border-amber-500/40 rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-amber-300">${faltaOleo <= 0 ? "🚨 Troca de óleo vencida!" : "⚠️ Troca de óleo próxima"}</p>
+              <p class="text-[11px] text-slate-300">${faltaOleo <= 0 ? `Passou ${Math.abs(faltaOleo)} km do limite` : `Faltam apenas ${faltaOleo} km`}</p>
+            </div>
+            <button type="button" data-action="go-tab" data-val="moto" class="bg-amber-500 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">Ver Moto</button>
+          </div>
+        ` : ""}
+
+        <!-- Resumo Financeiro -->
+        <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-400 font-medium">Lucro Líquido Estimado</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${kmRodados.toLocaleString("pt-BR")} km rodados</span>
+          </div>
+          <div class="text-3xl font-extrabold ${lucroLiquido >= 0 ? "text-emerald-400" : "text-rose-400"}">
+            ${formatBRL(lucroLiquido)}
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-xs">
+            <div>
+              <span class="text-slate-400 block text-[11px]">Ganhos Brutos</span>
+              <span class="font-bold text-white">${formatBRL(ganhoBruto)}</span>
+              <span class="block text-[10px] text-slate-400">Fixo: ${formatBRL(ganhoFixo)} | App: ${formatBRL(ganhoApp)}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Custos + Desgaste</span>
+              <span class="font-bold text-rose-400">-${formatBRL(custoTotalPeriodo)}</span>
+              <span class="block text-[10px] text-slate-400">Comb: ${formatBRL(gastoCombustivel)} | Desg: ${formatBRL(desgasteEstimadoPeriodo)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Custo Exato por KM -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm font-bold text-white flex items-center justify-between">
+            <span>📊 Viabilidade por KM Rodado</span>
+            <span class="text-[11px] font-normal text-slate-400">${moto.nome}</span>
+          </h2>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Ganho / KM</span>
+              <span class="text-sm font-extrabold text-sky-400">${formatBRL(ganhoPorKm)}</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Custo / KM</span>
+              <span class="text-sm font-extrabold text-amber-400">${formatBRL(custoPorKmReal)}</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Lucro / KM</span>
+              <span class="text-sm font-extrabold ${lucroPorKm >= 0 ? "text-emerald-400" : "text-rose-400"}">${formatBRL(lucroPorKm)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-xs pt-1">
+            <div class="flex justify-between text-slate-300">
+              <span>⛽ Combustível (média período)</span>
+              <span class="font-semibold">${formatBRL(combustivelPorKm)}/km</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>⚙️ Peças cadastradas (desgaste)</span>
+              <span class="font-semibold">${formatBRL(tech.pecasKm)}/km</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>🛢️ Troca de Óleo</span>
+              <span class="font-semibold">${formatBRL(tech.oleoKm)}/km</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>📄 IPVA + Licenciamento (rateio)</span>
+              <span class="font-semibold">${formatBRL(tech.docKm)}/km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Rápido de Corrida -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-white">🎯 Simulador: Vale a pena aceitar?</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Valor da Corrida (R$)</label>
+              <input type="number" step="0.01" id="sim-valor" placeholder="Ex: 14.50" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Distância Total (KM)</label>
+              <input type="number" step="0.1" id="sim-km" placeholder="Ex: 6.5" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            </div>
+          </div>
+          <div id="sim-result" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs text-slate-400">
+            Digite o valor e a distância para calcular o lucro líquido da corrida.
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- ABA 2: MINHA MOTO ----------
+    function renderMoto() {
+      const moto = getSelectedMoto();
+      const kmDesdeOleo = Math.max(0, moto.odometro - moto.oleoUltimaTrocaKm);
+      const pctOleo = Math.min(100, Math.round((kmDesdeOleo / (moto.oleoIntervalo || 1)) * 100));
+      const tech = getMotoTechCostPerKm(moto);
+
+      return `
+        <!-- Dados Principais da Moto -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">🏍️ Cadastro & Odômetro</h2>
+            <button type="button" data-action="nova-moto" class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-lg font-semibold">+ Nova Moto</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Modelo da Moto</label>
+              <input type="text" id="moto-nome" value="${moto.nome}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Placa</label>
+              <input type="text" id="moto-placa" value="${moto.placa || ""}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Odômetro Atual (KM)</label>
+              <input type="number" id="moto-odometro" value="${moto.odometro}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" data-action="salvar-moto-base" class="w-full bg-amber-500 text-slate-950 font-bold text-xs py-2.5 rounded-xl">Salvar Dados</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controle de Óleo -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">🛢️ Controle de Óleo</h3>
+            <span class="text-xs font-bold ${pctOleo >= 90 ? "text-rose-400" : "text-emerald-400"}">${kmDesdeOleo} / ${moto.oleoIntervalo} km</span>
+          </div>
+
+          <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+            <div class="h-full ${pctOleo >= 90 ? "bg-rose-500" : pctOleo >= 75 ? "bg-amber-500" : "bg-emerald-500"}" style="width: ${pctOleo}%"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Durabilidade (KM)</label>
+              <input type="number" id="oleo-intervalo" value="${moto.oleoIntervalo}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Última Troca (KM)</label>
+              <input type="number" id="oleo-ultima" value="${moto.oleoUltimaTrocaKm}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Custo Troca (R$)</label>
+              <input type="number" step="0.01" id="oleo-custo" value="${moto.oleoCusto}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-action="salvar-oleo" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-xl">Atualizar Config.</button>
+            <button type="button" data-action="trocar-oleo-agora" class="bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">✅ Troquei Óleo Agora</button>
+          </div>
+        </div>
+
+        <!-- Abastecimento Rápido -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-white">⛽ Lançar Abastecimento</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Valor Total (R$)</label>
+              <input type="number" step="0.01" id="abast-valor" placeholder="35.00" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Litros (opc.)</label>
+              <input type="number" step="0.01" id="abast-litros" placeholder="5.8" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Data</label>
+              <input type="date" id="abast-data" value="${todayISO()}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+          <button type="button" data-action="lancar-abastecimento" class="w-full bg-sky-600 text-white font-bold text-xs py-2.5 rounded-xl">+ Registrar Abastecimento</button>
+        </div>
+
+        <!-- Peças & Custo por KM -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">⚙️ Peças & Manutenção por KM</h3>
+            <span class="text-xs font-bold text-amber-400">${formatBRL(tech.pecasKm)}/km</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="peca-nome" placeholder="Nome da peça (ex: Pneu)" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <input type="number" step="0.01" id="peca-custo" placeholder="Custo (R$)" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <input type="number" id="peca-vida" placeholder="KM Estimado (ex: 15000)" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <input type="number" id="peca-km-inst" value="${moto.odometro}" placeholder="KM Instalação" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+          </div>
+          <button type="button" data-action="add-peca" class="w-full bg-amber-500 text-slate-950 font-bold text-xs py-2 rounded-xl">+ Cadastrar Peça</button>
+
+          <div class="space-y-2 pt-1">
+            ${moto.pecas.length === 0 ? `<p class="text-xs text-slate-500 text-center py-2">Nenhuma peça cadastrada.</p>` : moto.pecas.map(p => {
+              const rodado = Math.max(0, moto.odometro - Number(p.kmInstalacao));
+              const custoKm = p.vidaKm > 0 ? (Number(p.custo) / Number(p.vidaKm)) : 0;
+              return `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <p class="text-xs font-bold text-white">${p.nome}</p>
+                      <p class="text-[11px] text-slate-400">Custo: ${formatBRL(p.custo)} • Est.: ${Number(p.vidaKm).toLocaleString("pt-BR")} km • <span class="text-amber-400 font-semibold">${formatBRL(custoKm)}/km</span></p>
+                      <p class="text-[10px] text-slate-500">Instalada em ${Number(p.kmInstalacao).toLocaleString("pt-BR")} km (rodou ${rodado.toLocaleString("pt-BR")} km)</p>
+                    </div>
+                    <button type="button" data-action="del-peca" data-id="${p.id}" class="text-rose-400 text-xs px-1.5 py-0.5">✕</button>
+                  </div>
+                  <button type="button" data-action="proxima-troca-peca" data-id="${p.id}" class="w-full bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold py-1.5 rounded-lg">
+                    🔄 Registrar Próxima Troca (no KM atual: ${moto.odometro.toLocaleString("pt-BR")})
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Documentação: IPVA e Licenciamento -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-white">📄 Documentação (IPVA & Licenciamento)</h3>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">IPVA</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full ${moto.ipvaPago ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}">${moto.ipvaPago ? "Pago" : "Pendente"}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Vencimento</label>
+                <input type="date" id="doc-ipva-venc" value="${moto.ipvaVencimento || ""}" class="w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Valor (R$)</label>
+                <input type="number" step="0.01" id="doc-ipva-val" value="${moto.ipvaValor || ""}" class="w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Licenciamento</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full ${moto.licenciamentoPago ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}">${moto.licenciamentoPago ? "Pago" : "Pendente"}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Vencimento</label>
+                <input type="date" id="doc-lic-venc" value="${moto.licenciamentoVencimento || ""}" class="w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Valor (R$)</label>
+                <input type="number" step="0.01" id="doc-lic-val" value="${moto.licenciamentoValor || ""}" class="w-full min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-action="salvar-docs" class="bg-slate-800 text-white text-xs font-semibold py-2 rounded-xl">Salvar Datas/Valores</button>
+            <button type="button" data-action="pagar-docs" class="bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">Marcar como Pagos</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- ABA 3: TRABALHO & FECHAMENTO ----------
+    function renderTrabalho() {
+      const moto = getSelectedMoto();
+      const totalTaxas = draft.bairros.reduce((s, b) => s + Number(b.total), 0);
+      const totalBonus = draft.bonusPedidos.reduce((s, b) => s + Number(b.bonus), 0);
+      const totalGorjetas = draft.gorjetas.reduce((s, g) => s + Number(g.valor), 0);
+      const totalTrocos = draft.trocos.reduce((s, t) => s + Number(t.valor), 0);
+      const totalDescontos = draft.descontos.reduce((s, d) => s + Number(d.valor), 0);
+      const arrancadaVal = Number(draft.arrancada) || 0;
+      const totalFixo = totalTaxas + totalBonus + totalGorjetas + arrancadaVal - totalDescontos;
+
+      const kmIni = Number(draft.kmInicial) || 0;
+      const kmFim = Number(draft.kmFinal) || 0;
+      const kmRodados = (draft.modalidade === "app" && draft.ignorarOdometroApp)
+        ? 0
+        : (kmFim > kmIni ? (kmFim - kmIni) : 0);
+
+      const previewObj = {
+        ...draft,
+        kmInicial: kmIni,
+        kmFinal: kmFim,
+        kmRodados
+      };
+
+      return `
+        <!-- Modalidade -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+          <button type="button" data-action="set-modalidade" data-val="fixo" class="py-2.5 rounded-xl text-xs font-bold ${draft.modalidade === "fixo" ? "bg-amber-500 text-slate-950" : "text-slate-400"}">
+            🏢 Trabalho Fixo
+          </button>
+          <button type="button" data-action="set-modalidade" data-val="app" class="py-2.5 rounded-xl text-xs font-bold ${draft.modalidade === "app" ? "bg-amber-500 text-slate-950" : "text-slate-400"}">
+            📱 Aplicativo
+          </button>
+        </div>
+
+        <!-- Horário (Noite -> Madrugada) & Odômetro -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+          <h2 class="text-sm font-bold text-white">⏱️ Turno & Quilometragem</h2>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Data Início</label>
+              <input type="date" data-draft="dataInicio" value="${draft.dataInicio}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Hora Início</label>
+              <input type="time" data-draft="horaInicio" value="${draft.horaInicio}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Data Fim (Madrugada)</label>
+              <input type="date" data-draft="dataFim" value="${draft.dataFim}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Hora Fim</label>
+              <input type="time" data-draft="horaFim" value="${draft.horaFim}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+
+          ${draft.modalidade === "app" ? `
+            <label class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 cursor-pointer">
+              <input type="checkbox" id="chk-ignorar-odo" ${draft.ignorarOdometroApp ? "checked" : ""} class="w-4 h-4 accent-amber-500 rounded" />
+              <span class="text-xs text-slate-300 leading-tight">Não contabilizar odômetro (rodado junto com turno fixo)</span>
+            </label>
+          ` : ""}
+
+          <div class="grid grid-cols-2 gap-2 ${draft.modalidade === "app" && draft.ignorarOdometroApp ? "opacity-40 pointer-events-none" : ""}">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">KM Inicial (${moto.nome})</label>
+              <input type="number" data-draft="kmInicial" value="${draft.kmInicial}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">KM Final</label>
+              <input type="number" data-draft="kmFinal" value="${draft.kmFinal}" placeholder="Ex: ${Number(draft.kmInicial) + 120}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            </div>
+          </div>
+          ${kmRodados > 0 ? `<p class="text-[11px] text-emerald-400 font-semibold">Distância calculada: ${kmRodados} km</p>` : ""}
+        </div>
+
+        ${draft.modalidade === "app" ? `
+          <!-- MODO APLICATIVO -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-white">📱 Ganhos no Aplicativo</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Aplicativo</label>
+                <input type="text" data-draft="appNome" value="${draft.appNome}" placeholder="iFood, Uber, 99..." class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Valor Ganho (R$)</label>
+                <input type="number" step="0.01" data-draft="appValor" value="${draft.appValor}" placeholder="0,00" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white font-bold" />
+              </div>
+            </div>
+            <button type="button" data-action="salvar-turno" class="w-full bg-emerald-500 text-slate-950 font-extrabold text-sm py-3 rounded-xl">
+              ✅ Finalizar e Salvar Turno App
+            </button>
+          </div>
+        ` : `
+          <!-- MODO FIXO: ARRANCADA -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <label class="text-xs font-bold text-white block">💵 Valor da Arrancada (Diária Fixa)</label>
+            <input type="number" step="0.01" data-draft="arrancada" value="${draft.arrancada}" placeholder="120,00" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-amber-300 font-bold" />
+          </div>
+
+          <!-- CORRIDAS POR BAIRRO -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">📍 Corridas por Bairro</h3>
+              <span class="text-xs font-bold text-emerald-400">Taxas: ${formatBRL(totalTaxas)}</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" id="in-bairro-nome" placeholder="Bairro (ex: Centro)" class="col-span-5 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <input type="number" id="in-bairro-qtd" value="1" min="1" placeholder="Qtd" class="col-span-2 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-2 text-xs text-white text-center" />
+              <input type="number" step="0.01" id="in-bairro-taxa" placeholder="Taxa R$" class="col-span-3 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <button type="button" data-action="add-bairro" class="col-span-2 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg">+Add</button>
+            </div>
+
+            <div class="space-y-1.5">
+              ${draft.bairros.map((b, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-white truncate">${b.nome}</p>
+                    <p class="text-[11px] text-slate-400">${b.qtd}x de ${formatBRL(b.taxaUnit)} = <span class="text-emerald-400 font-bold">${formatBRL(b.total)}</span></p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-action="bairro-dec" data-idx="${idx}" class="w-7 h-7 rounded-lg bg-slate-800 text-white font-bold text-xs">-</button>
+                    <span class="text-xs font-bold w-5 text-center">${b.qtd}</span>
+                    <button type="button" data-action="bairro-inc" data-idx="${idx}" class="w-7 h-7 rounded-lg bg-slate-800 text-amber-400 font-bold text-xs">+</button>
+                    <button type="button" data-action="bairro-del" data-idx="${idx}" class="text-rose-400 text-xs pl-1">✕</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- BÔNUS PEDIDO -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">🎁 Bônus Pedido</h3>
+              <span class="text-xs font-bold text-amber-400">${formatBRL(totalBonus)}</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" id="in-bonus-comanda" placeholder="Comanda" class="col-span-4 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <input type="number" step="0.01" id="in-bonus-pedido" placeholder="Val. Pedido" class="col-span-3 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <input type="number" step="0.01" id="in-bonus-val" placeholder="Bônus R$" class="col-span-3 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <button type="button" data-action="add-bonus" class="col-span-2 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg">+Add</button>
+            </div>
+            <div class="space-y-1">
+              ${draft.bonusPedidos.map((bp, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs">
+                  <span>${bp.comanda} - ${formatNum(bp.valorPedido)} - <strong class="text-amber-400">${formatNum(bp.bonus)}</strong></span>
+                  <button type="button" data-action="del-bonus" data-idx="${idx}" class="text-rose-400">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- GORJETAS -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">💸 Gorjetas</h3>
+              <span class="text-xs font-bold text-emerald-400">${formatBRL(totalGorjetas)}</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" id="in-gorjeta-comanda" placeholder="Nº Comanda" class="col-span-6 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              <input type="number" step="0.01" id="in-gorjeta-val" placeholder="Valor R$" class="col-span-4 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <button type="button" data-action="add-gorjeta" class="col-span-2 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg">+Add</button>
+            </div>
+            <div class="space-y-1">
+              ${draft.gorjetas.map((g, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs">
+                  <span>Comanda # ${g.comanda} - <strong class="text-emerald-400">${formatNum(g.valor)}</strong></span>
+                  <button type="button" data-action="del-gorjeta" data-idx="${idx}" class="text-rose-400">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- TROCO PASSADO AO CLIENTE -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">🪙 Troco (Passado ao Cliente)</h3>
+              <span class="text-xs font-bold text-sky-400">${formatBRL(totalTrocos)}</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" id="in-troco-comanda" placeholder="Nº Comanda" class="col-span-6 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              <input type="number" step="0.01" id="in-troco-val" placeholder="Troco R$" class="col-span-4 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <button type="button" data-action="add-troco" class="col-span-2 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg">+Add</button>
+            </div>
+            <div class="space-y-1">
+              ${draft.trocos.map((tr, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs">
+                  <span>Comanda # ${tr.comanda} - <strong class="text-sky-400">${formatNum(tr.valor)}</strong></span>
+                  <button type="button" data-action="del-troco" data-idx="${idx}" class="text-rose-400">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- DESCONTOS (COM DESCRIÇÃO E LAYOUT RESPONSIVO) -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">➖ Descontos</h3>
+              <span class="text-xs font-bold text-rose-400">-${formatBRL(totalDescontos)}</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" id="in-desc-texto" placeholder="O que é (ex: Hambúrguer)" class="col-span-6 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              <input type="number" step="0.01" id="in-desc-val" placeholder="Valor R$" class="col-span-4 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white" />
+              <button type="button" data-action="add-desconto" class="col-span-2 bg-rose-500 text-white font-extrabold text-xs rounded-lg">+Add</button>
+            </div>
+            <div class="space-y-1">
+              ${draft.descontos.map((dc, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs gap-2">
+                  <span class="truncate">${dc.descricao || "Desconto"} - <strong class="text-rose-400">-${formatNum(dc.valor)}</strong></span>
+                  <button type="button" data-action="del-desconto" data-idx="${idx}" class="text-rose-400 shrink-0">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- RESUMO E TEXTO PRONTO PARA COPIAR -->
+          <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-amber-300">📋 Fechamento do Expediente</h3>
+              <span class="text-base font-extrabold text-emerald-400">${formatBRL(totalFixo)}</span>
+            </div>
+
+            <pre id="closing-preview-box" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-200 whitespace-pre-wrap font-mono leading-relaxed max-h-60 overflow-y-auto">${buildClosingText(previewObj)}</pre>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="copiar-rascunho" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-3 rounded-xl">
+                📋 Copiar Texto
+              </button>
+              <button type="button" data-action="salvar-turno" class="bg-emerald-500 text-slate-950 font-extrabold text-xs py-3 rounded-xl">
+                ✅ Salvar Expediente
+              </button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    // ---------- ABA 4: HISTÓRICO & BACKUP ----------
+    function renderHistorico() {
+      const items = [
+        ...state.turnos.map(t => ({ ...t, _kind: "turno", _date: t.dataInicio })),
+        ...state.gastos.map(g => ({ ...g, _kind: "gasto", _date: g.data }))
+      ].sort((a, b) => (b._date || "").localeCompare(a._date || ""));
+
+      const filtrados = items.filter(it => {
+        if (histFilter === "todos") return true;
+        if (histFilter === "turnos") return it._kind === "turno";
+        if (histFilter === "gastos") return it._kind === "gasto";
+        return true;
+      });
+
+      return `
+        <!-- Filtros + Backup -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1 text-xs">
+              ${[["todos", "Todos"], ["turnos", "Turnos"], ["gastos", "Gastos"]].map(([k, label]) => `
+                <button type="button" data-action="set-hist-filter" data-val="${k}" class="px-2.5 py-1 rounded-lg font-semibold ${histFilter === k ? "bg-amber-500 text-slate-950" : "bg-slate-950 text-slate-400"}">${label}</button>
+              `).join("")}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-action="export-json" class="bg-slate-800 text-sky-300 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">Backup JSON</button>
+              <label class="bg-slate-800 text-amber-300 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer">
+                Restaurar
+                <input type="file" id="import-json-input" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista -->
+        <div class="space-y-2.5">
+          ${filtrados.length === 0 ? `
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
+              Nenhum registro encontrado ainda.
+            </div>
+          ` : filtrados.map(it => {
+            const moto = state.motos.find(m => m.id === it.motoId);
+            const motoNome = moto ? moto.nome : "Moto";
+            if (it._kind === "turno") {
+              const isExp = expandedTurnoId === it.id;
+              return `
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                        ${it.modalidade === "fixo" ? "🏢 Fixo" : `📱 ${it.appNome || "App"}`}
+                      </span>
+                      <p class="text-xs font-bold text-white mt-1">${formatDateBR(it.dataInicio)} (${it.horaInicio} → ${it.horaFim})</p>
+                      <p class="text-[11px] text-slate-400">${motoNome} ${it.kmRodados > 0 ? `• ${it.kmRodados} km` : "• Sem odômetro"}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-extrabold text-emerald-400">${formatBRL(it.valorTotal)}</p>
+                      <div class="flex items-center justify-end gap-2 mt-1">
+                        ${it.modalidade === "fixo" ? `
+                          <button type="button" data-action="toggle-turno-exp" data-id="${it.id}" class="text-[11px] text-amber-300 underline">${isExp ? "Ocultar" : "Ver Texto"}</button>
+                        ` : ""}
+                        <button type="button" data-action="del-turno" data-id="${it.id}" class="text-xs text-rose-400">✕</button>
+                      </div>
+                    </div>
+                  </div>
+                  ${isExp && it.modalidade === "fixo" ? `
+                    <div class="pt-2 border-t border-slate-800 space-y-2">
+                      <pre class="bg-slate-950 p-2.5 rounded-xl text-[11px] text-slate-200 whitespace-pre-wrap font-mono">${buildClosingText(it)}</pre>
+                      <button type="button" data-action="copy-saved-turno" data-id="${it.id}" class="w-full bg-slate-800 text-white text-xs font-bold py-2 rounded-lg">📋 Copiar Relatório</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            } else {
+              return `
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">${it.categoria}</span>
+                    <p class="text-xs font-bold text-white mt-1">${it.descricao}</p>
+                    <p class="text-[11px] text-slate-400">${formatDateBR(it.data)} • ${motoNome}</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-sm font-extrabold text-rose-400">-${formatBRL(it.valor)}</p>
+                    <button type="button" data-action="del-gasto" data-id="${it.id}" class="text-xs text-slate-500 hover:text-rose-400 mt-1">Excluir</button>
+                  </div>
+                </div>
+              `;
+            }
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // ================= EVENTOS GLOBAIS =================
+    document.getElementById("global-moto-select").addEventListener("change", (e) => {
+      state.selectedMotoId = e.target.value;
+      draft.kmInicial = getSelectedMoto().odometro;
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        if (activeTab === "trabalho") {
+          draft.kmInicial = getSelectedMoto().odometro;
+        }
+        render();
+      });
+    });
+
+    // Inputs dinâmicos no rascunho de trabalho e simulador
+    document.getElementById("app-content").addEventListener("input", (e) => {
+      const target = e.target;
+      if (target.dataset.draft) {
+        draft[target.dataset.draft] = target.value;
+        if (target.dataset.draft === "dataInicio") {
+          draft.dataFim = nextDayISO(target.value);
+        }
+        const previewBox = document.getElementById("closing-preview-box");
+        if (previewBox) {
+          const kmIni = Number(draft.kmInicial) || 0;
+          const kmFim = Number(draft.kmFinal) || 0;
+          const kmRodados = kmFim > kmIni ? (kmFim - kmIni) : 0;
+          previewBox.textContent = buildClosingText({ ...draft, kmInicial: kmIni, kmFinal: kmFim, kmRodados });
+        }
+      }
+
+      if (target.id === "sim-valor" || target.id === "sim-km") {
+        const val = parseFloat(document.getElementById("sim-valor")?.value) || 0;
+        const km = parseFloat(document.getElementById("sim-km")?.value) || 0;
+        const resEl = document.getElementById("sim-result");
+        if (resEl && val > 0 && km > 0) {
+          const moto = getSelectedMoto();
+          const tech = getMotoTechCostPerKm(moto);
+          const gastosComb = state.gastos.filter(g => g.motoId === moto.id && g.categoria === "combustivel").reduce((s, g) => s + Number(g.valor), 0);
+          const kmTot = state.turnos.filter(t => t.motoId === moto.id).reduce((s, t) => s + Number(t.kmRodados || 0), 0);
+          const combKm = kmTot > 0 ? (gastosComb / kmTot) : 0.16;
+          const custoKm = combKm + tech.totalTecnicoKm;
+          const custoCorrida = km * custoKm;
+          const lucro = val - custoCorrida;
+          const valPorKm = val / km;
+          resEl.innerHTML = `
+            <div class="flex justify-between text-white font-bold mb-1">
+              <span>Oferta: ${formatBRL(valPorKm)}/km</span>
+              <span class="${lucro > 0 ? "text-emerald-400" : "text-rose-400"}">Lucro: ${formatBRL(lucro)}</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Custo estimado da moto nesta corrida: <strong>${formatBRL(custoCorrida)}</strong> (${formatBRL(custoKm)}/km).</p>
+          `;
+        }
+      }
+    });
+
+    document.getElementById("app-content").addEventListener("change", (e) => {
+      if (e.target.id === "chk-ignorar-odo") {
+        draft.ignorarOdometroApp = e.target.checked;
+        render();
+      }
+      if (e.target.id === "import-json-input") {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed && Array.isArray(parsed.motos)) {
+              state = {
+                motos: parsed.motos.map(sanitizeMoto),
+                selectedMotoId: parsed.selectedMotoId || parsed.motos[0].id,
+                turnos: Array.isArray(parsed.turnos) ? parsed.turnos : [],
+                gastos: Array.isArray(parsed.gastos) ? parsed.gastos : []
+              };
+              saveState();
+              render();
+              showToast("Backup restaurado com sucesso!");
+            }
+          } catch (err) {
+            showToast("Arquivo JSON inválido", true);
+          }
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    // Delegação de cliques
+    document.getElementById("app-content").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const moto = getSelectedMoto();
+
+      if (action === "go-tab") { activeTab = btn.dataset.val; render(); }
+      else if (action === "set-scope") { dashScope = btn.dataset.val; render(); }
+      else if (action === "set-period") { dashPeriod = btn.dataset.val; render(); }
+      else if (action === "set-hist-filter") { histFilter = btn.dataset.val; render(); }
+      else if (action === "set-modalidade") { draft.modalidade = btn.dataset.val; render(); }
+
+      // Moto CRUD
+      else if (action === "nova-moto") {
+        const nova = {
+          ...defaultMoto(),
+          id: "moto_" + Date.now(),
+          nome: "Nova Moto " + (state.motos.length + 1),
+          placa: "",
+          odometro: 0,
+          oleoUltimaTrocaKm: 0,
+          pecas: []
+        };
+        state.motos.push(nova);
+        state.selectedMotoId = nova.id;
+        saveState();
+        render();
+        showToast("Nova moto adicionada!");
+      }
+      else if (action === "salvar-moto-base") {
+        moto.nome = document.getElementById("moto-nome").value.trim() || moto.nome;
+        moto.placa = document.getElementById("moto-placa").value.trim().toUpperCase();
+        moto.odometro = Number(document.getElementById("moto-odometro").value) || 0;
+        draft.kmInicial = moto.odometro;
+        saveState();
+        render();
+        showToast("Dados da moto salvos!");
+      }
+      else if (action === "salvar-oleo") {
+        moto.oleoIntervalo = Number(document.getElementById("oleo-intervalo").value) || 1000;
+        moto.oleoUltimaTrocaKm = Number(document.getElementById("oleo-ultima").value) || 0;
+        moto.oleoCusto = Number(document.getElementById("oleo-custo").value) || 0;
+        saveState();
+        render();
+        showToast("Configuração de óleo atualizada!");
+      }
+      else if (action === "trocar-oleo-agora") {
+        moto.oleoUltimaTrocaKm = moto.odometro;
+        const custo = Number(document.getElementById("oleo-custo").value) || moto.oleoCusto;
+        moto.oleoCusto = custo;
+        if (custo > 0) {
+          state.gastos.push({
+            id: "g_" + Date.now(),
+            motoId: moto.id,
+            categoria: "manutencao",
+            descricao: `Troca de Óleo (${moto.odometro} km)`,
+            valor: custo,
+            data: todayISO()
+          });
+        }
+        saveState();
+        render();
+        showToast("Troca de óleo registrada!");
+      }
+      else if (action === "lancar-abastecimento") {
+        const valor = parseFloat(document.getElementById("abast-valor").value);
+        const litros = parseFloat(document.getElementById("abast-litros").value) || 0;
+        const data = document.getElementById("abast-data").value || todayISO();
+        if (!valor || valor <= 0) return showToast("Informe o valor do abastecimento", true);
+        state.gastos.push({
+          id: "g_" + Date.now(),
+          motoId: moto.id,
+          categoria: "combustivel",
+          descricao: litros > 0 ? `Abastecimento (${litros}L)` : "Abastecimento",
+          valor,
+          litros,
+          data
+        });
+        saveState();
+        render();
+        showToast("Abastecimento registrado!");
+      }
+      else if (action === "add-peca") {
+        const nome = document.getElementById("peca-nome").value.trim();
+        const custo = parseFloat(document.getElementById("peca-custo").value) || 0;
+        const vidaKm = parseInt(document.getElementById("peca-vida").value, 10) || 0;
+        const kmInstalacao = parseInt(document.getElementById("peca-km-inst").value, 10) || moto.odometro;
+        if (!nome || custo <= 0 || vidaKm <= 0) return showToast("Preencha nome, custo e KM estimado", true);
+        moto.pecas.push({ id: "p_" + Date.now(), nome, custo, vidaKm, kmInstalacao });
+        saveState();
+        render();
+        showToast("Peça cadastrada!");
+      }
+      else if (action === "del-peca") {
+        moto.pecas = moto.pecas.filter(p => p.id !== btn.dataset.id);
+        saveState();
+        render();
+      }
+      else if (action === "proxima-troca-peca") {
+        const p = moto.pecas.find(x => x.id === btn.dataset.id);
+        if (!p) return;
+        const rodadoReal = Math.max(1, moto.odometro - Number(p.kmInstalacao));
+        const custoRealKm = Number(p.custo) / rodadoReal;
+        moto.historicoPecas.push({
+          nome: p.nome,
+          custo: p.custo,
+          rodadoReal,
+          custoRealKm,
+          data: todayISO()
+        });
+        state.gastos.push({
+          id: "g_" + Date.now(),
+          motoId: moto.id,
+          categoria: "manutencao",
+          descricao: `Troca ${p.nome} (durou ${rodadoReal} km - ${formatBRL(custoRealKm)}/km)`,
+          valor: Number(p.custo),
+          data: todayISO()
+        });
+        p.kmInstalacao = moto.odometro;
+        saveState();
+        render();
+        showToast(`Nova troca registrada! Custo real anterior: ${formatBRL(custoRealKm)}/km`);
+      }
+      else if (action === "salvar-docs") {
+        moto.ipvaVencimento = document.getElementById("doc-ipva-venc").value;
+        moto.ipvaValor = parseFloat(document.getElementById("doc-ipva-val").value) || 0;
+        moto.licenciamentoVencimento = document.getElementById("doc-lic-venc").value;
+        moto.licenciamentoValor = parseFloat(document.getElementById("doc-lic-val").value) || 0;
+        saveState();
+        render();
+        showToast("Documentação salva!");
+      }
+      else if (action === "pagar-docs") {
+        moto.ipvaVencimento = document.getElementById("doc-ipva-venc").value;
+        moto.ipvaValor = parseFloat(document.getElementById("doc-ipva-val").value) || 0;
+        moto.licenciamentoVencimento = document.getElementById("doc-lic-venc").value;
+        moto.licenciamentoValor = parseFloat(document.getElementById("doc-lic-val").value) || 0;
+        if (!moto.ipvaPago && moto.ipvaValor > 0) {
+          state.gastos.push({ id: "g_ipva_" + Date.now(), motoId: moto.id, categoria: "documentacao", descricao: "Pagamento IPVA", valor: moto.ipvaValor, data: todayISO() });
+        }
+        if (!moto.licenciamentoPago && moto.licenciamentoValor > 0) {
+          state.gastos.push({ id: "g_lic_" + Date.now(), motoId: moto.id, categoria: "documentacao", descricao: "Pagamento Licenciamento", valor: moto.licenciamentoValor, data: todayISO() });
+        }
+        moto.ipvaPago = true;
+        moto.licenciamentoPago = true;
+        saveState();
+        render();
+        showToast("IPVA e Licenciamento lançados como pagos!");
+      }
+
+      // Trabalho & Turno
+      else if (action === "add-bairro") {
+        const nome = document.getElementById("in-bairro-nome").value.trim();
+        const qtd = parseInt(document.getElementById("in-bairro-qtd").value, 10) || 1;
+        const taxaUnit = parseFloat(document.getElementById("in-bairro-taxa").value) || 0;
+        if (!nome || taxaUnit <= 0) return showToast("Informe o bairro e a taxa", true);
+        const existing = draft.bairros.find(b => b.nome.toLowerCase() === nome.toLowerCase() && Number(b.taxaUnit) === taxaUnit);
+        if (existing) {
+          existing.qtd += qtd;
+          existing.total = existing.qtd * existing.taxaUnit;
+        } else {
+          draft.bairros.push({ nome, qtd, taxaUnit, total: qtd * taxaUnit });
+        }
+        render();
+      }
+      else if (action === "bairro-inc") {
+        const b = draft.bairros[Number(btn.dataset.idx)];
+        if (b) { b.qtd += 1; b.total = b.qtd * b.taxaUnit; render(); }
+      }
+      else if (action === "bairro-dec") {
+        const idx = Number(btn.dataset.idx);
+        const b = draft.bairros[idx];
+        if (b) {
+          if (b.qtd > 1) { b.qtd -= 1; b.total = b.qtd * b.taxaUnit; }
+          else draft.bairros.splice(idx, 1);
+          render();
+        }
+      }
+      else if (action === "bairro-del") {
+        draft.bairros.splice(Number(btn.dataset.idx), 1);
+        render();
+      }
+      else if (action === "add-bonus") {
+        const comanda = document.getElementById("in-bonus-comanda").value.trim();
+        const valorPedido = parseFloat(document.getElementById("in-bonus-pedido").value) || 0;
+        const bonus = parseFloat(document.getElementById("in-bonus-val").value) || 0;
+        if (!comanda || bonus <= 0) return showToast("Informe comanda e valor do bônus", true);
+        draft.bonusPedidos.push({ comanda, valorPedido, bonus });
+        render();
+      }
+      else if (action === "del-bonus") {
+        draft.bonusPedidos.splice(Number(btn.dataset.idx), 1);
+        render();
+      }
+      else if (action === "add-gorjeta") {
+        const comanda = document.getElementById("in-gorjeta-comanda").value.trim();
+        const valor = parseFloat(document.getElementById("in-gorjeta-val").value) || 0;
+        if (!comanda || valor <= 0) return showToast("Informe comanda e valor da gorjeta", true);
+        draft.gorjetas.push({ comanda, valor });
+        render();
+      }
+      else if (action === "del-gorjeta") {
+        draft.gorjetas.splice(Number(btn.dataset.idx), 1);
+        render();
+      }
+      else if (action === "add-troco") {
+        const comanda = document.getElementById("in-troco-comanda").value.trim();
+        const valor = parseFloat(document.getElementById("in-troco-val").value) || 0;
+        if (!comanda || valor <= 0) return showToast("Informe comanda e valor do troco", true);
+        draft.trocos.push({ comanda, valor });
+        render();
+      }
+      else if (action === "del-troco") {
+        draft.trocos.splice(Number(btn.dataset.idx), 1);
+        render();
+      }
+      else if (action === "add-desconto") {
+        const descricao = document.getElementById("in-desc-texto").value.trim() || "Desconto";
+        const valor = parseFloat(document.getElementById("in-desc-val").value) || 0;
+        if (valor <= 0) return showToast("Informe o valor do desconto", true);
+        draft.descontos.push({ descricao, valor });
+        render();
+      }
+      else if (action === "del-desconto") {
+        draft.descontos.splice(Number(btn.dataset.idx), 1);
+        render();
+      }
+      else if (action === "copiar-rascunho") {
+        const kmIni = Number(draft.kmInicial) || 0;
+        const kmFim = Number(draft.kmFinal) || 0;
+        const kmRodados = kmFim > kmIni ? (kmFim - kmIni) : 0;
+        copyTextToClipboard(buildClosingText({ ...draft, kmInicial: kmIni, kmFinal: kmFim, kmRodados }));
+      }
+      else if (action === "salvar-turno") {
+        const ignorarOdo = draft.modalidade === "app" && draft.ignorarOdometroApp;
+        const kmIni = Number(draft.kmInicial) || 0;
+        const kmFim = Number(draft.kmFinal) || 0;
+        const kmRodados = ignorarOdo ? 0 : (kmFim > kmIni ? (kmFim - kmIni) : 0);
+
+        let valorTotal = 0;
+        if (draft.modalidade === "app") {
+          valorTotal = parseFloat(draft.appValor) || 0;
+          if (valorTotal <= 0) return showToast("Informe o valor ganho no aplicativo", true);
+        } else {
+          const totalTaxas = draft.bairros.reduce((s, b) => s + Number(b.total), 0);
+          const totalBonus = draft.bonusPedidos.reduce((s, b) => s + Number(b.bonus), 0);
+          const totalGorjetas = draft.gorjetas.reduce((s, g) => s + Number(g.valor), 0);
+          const totalDescontos = draft.descontos.reduce((s, d) => s + Number(d.valor), 0);
+          valorTotal = totalTaxas + totalBonus + totalGorjetas + (Number(draft.arrancada) || 0) - totalDescontos;
+        }
+
+        const novoTurno = {
+          id: "t_" + Date.now(),
+          motoId: moto.id,
+          modalidade: draft.modalidade,
+          dataInicio: draft.dataInicio,
+          horaInicio: draft.horaInicio,
+          dataFim: draft.dataFim,
+          horaFim: draft.horaFim,
+          ignorarOdometroApp: ignorarOdo,
+          kmInicial: ignorarOdo ? 0 : kmIni,
+          kmFinal: ignorarOdo ? 0 : kmFim,
+          kmRodados,
+          appNome: draft.appNome,
+          arrancada: Number(draft.arrancada) || 0,
+          bairros: JSON.parse(JSON.stringify(draft.bairros)),
+          bonusPedidos: JSON.parse(JSON.stringify(draft.bonusPedidos)),
+          gorjetas: JSON.parse(JSON.stringify(draft.gorjetas)),
+          trocos: JSON.parse(JSON.stringify(draft.trocos)),
+          descontos: JSON.parse(JSON.stringify(draft.descontos)),
+          valorTotal
+        };
+
+        state.turnos.push(novoTurno);
+        if (!ignorarOdo && kmFim > moto.odometro) {
+          moto.odometro = kmFim;
+        }
+
+        // Reseta listas do rascunho
+        draft.kmInicial = moto.odometro;
+        draft.kmFinal = "";
+        draft.appValor = "";
+        draft.bairros = [];
+        draft.bonusPedidos = [];
+        draft.gorjetas = [];
+        draft.trocos = [];
+        draft.descontos = [];
+
+        saveState();
+        activeTab = "historico";
+        render();
+        showToast("Expediente salvo com sucesso!");
+      }
+
+      // Histórico
+      else if (action === "toggle-turno-exp") {
+        expandedTurnoId = expandedTurnoId === btn.dataset.id ? null : btn.dataset.id;
+        render();
+      }
+      else if (action === "copy-saved-turno") {
+        const t = state.turnos.find(x => x.id === btn.dataset.id);
+        if (t) copyTextToClipboard(buildClosingText(t));
+      }
+      else if (action === "del-turno") {
+        state.turnos = state.turnos.filter(t => t.id !== btn.dataset.id);
+        saveState();
+        render();
+      }
+      else if (action === "del-gasto") {
+        state.gastos = state.gastos.filter(g => g.id !== btn.dataset.id);
+        saveState();
+        render();
+      }
+      else if (action === "export-json") {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `motopro-backup-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    });
+
+    // Inicialização garantida
+    render();
+  </script>
+</body>
+</html>
