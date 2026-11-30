@@ -10,7 +10,7 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&gt;&lt;rect width='512' height='512' rx='112' fill='%230f172a'/&gt;&lt;circle cx='256' cy='256' r='190' fill='%23f59e0b' fill-opacity='0.15'/&gt;&lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&gt;&lt;/svg&gt;",
+      "src": "data:image/svg+xml,&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&amp;gt;&amp;lt;rect width='512' height='512' rx='112' fill='%230f172a'/&amp;gt;&amp;lt;circle cx='256' cy='256' r='190' fill='%23f59e0b' fill-opacity='0.15'/&amp;gt;&amp;lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&amp;gt;&amp;lt;/svg&amp;gt;",
       "type": "image/svg+xml",
       "isSquare": false,
       "isPng": false,
@@ -22,7 +22,7 @@
       "is192x192": false
     },
     {
-      "src": "data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&gt;&lt;rect width='512' height='512' rx='112' fill='%230f172a'/&gt;&lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&gt;&lt;/svg&gt;",
+      "src": "data:image/svg+xml,&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&amp;gt;&amp;lt;rect width='512' height='512' rx='112' fill='%230f172a'/&amp;gt;&amp;lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&amp;gt;&amp;lt;/svg&amp;gt;",
       "isSquare": false,
       "isPng": false,
       "isWebp": false,
