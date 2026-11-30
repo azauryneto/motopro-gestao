@@ -1,36 +1,32 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "MotoPro Gestao",
-  "orientation": "any",
-  "scope": "/",
+  "id": "/motopro-gestao/",
+  "name": "MotoPro Gestão",
   "short_name": "MotoPro",
-  "start_url": "/",
+  "description": "Controle completo de turnos, corridas por bairro, custo por KM, óleo e peças para motoboys.",
+  "start_url": "/motopro-gestao/",
+  "scope": "/motopro-gestao/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/svg+xml,&amp;amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&amp;amp;gt;&amp;amp;lt;rect width='512' height='512' rx='112' fill='%230f172a'/&amp;amp;gt;&amp;amp;lt;circle cx='256' cy='256' r='190' fill='%23f59e0b' fill-opacity='0.15'/&amp;amp;gt;&amp;amp;lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&amp;amp;gt;&amp;amp;lt;/svg&amp;amp;gt;",
+      "src": "https://raw.githubusercontent.com/azauryNeto/motopro-gestao/main/icon.svg",
+      "sizes": "192x192",
       "type": "image/svg+xml",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,&amp;amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&amp;amp;gt;&amp;amp;lt;rect width='512' height='512' rx='112' fill='%230f172a'/&amp;amp;gt;&amp;amp;lt;path d='M136 336a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm240 0a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM184 224h80l40-64h56v32h-36l-36 56h68l36 88h-36l-24-56H172l-28 56h-36l48-112h28z' fill='%23f59e0b'/&amp;amp;gt;&amp;amp;lt;/svg&amp;amp;gt;",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAZ0lEQVR4nO3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAN1+AAB61H4PAAAAABJRU5ErkJggg==",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAfUlEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgNcAx0AAAQ9t7VAAAAAASUVORK5CYII=",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
